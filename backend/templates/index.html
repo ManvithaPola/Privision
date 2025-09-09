@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privision - Privacy-Focused Computer Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6B46C1',
+                        'primary-hover': '#7C3AED',
+                        'text-dark': '#1A202C'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'fade-in-up': 'fadeInUp 1s ease-in-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="bg-white text-text-dark">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">Privision</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#image" class="nav-link text-text-dark hover:text-primary transition-colors duration-300">Image</a>
+                        <a href="#video" class="nav-link text-text-dark hover:text-primary transition-colors duration-300">Video</a>
+                        <a href="#live" class="nav-link text-text-dark hover:text-primary transition-colors duration-300">Live</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 gradient-bg opacity-10"></div>
+        <div class="absolute top-20 left-10 w-32 h-32 bg-primary/20 rounded-full animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 bg-purple-300/30 rounded-full animate-float" style="animation-delay: -3s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-6xl font-bold text-text-dark mb-6 animate-fade-in-up">
+                    Privacy-First
+                    <span class="text-primary">Computer Vision</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Anonymize faces, vehicles, and license plates in your images, videos, and live streams with cutting-edge AI technology while protecting personal privacy.
+                </p>
+                <div class="animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <a href="#image" class="bg-primary hover:bg-primary-hover text-white font-semibold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if message %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+            <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                {{ message }}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Image Upload Section -->
+    <section id="image" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-text-dark mb-4">Image Processing</h2>
+                <p class="text-gray-600 text-lg">Upload and anonymize faces, vehicles, and license plates in your images</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl shadow-xl p-8 border border-gray-100">
+                <form method="post" enctype="multipart/form-data" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-dark mb-3">Select Image</label>
+                        <div class="relative">
+                            <input type="file" name="file" accept="image/*" required 
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary file:text-white file:font-semibold hover:file:bg-primary-hover">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-text-dark mb-3">Anonymization Mode</label>
+                        <select name="mode" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 bg-white">
+                            <option value="blur">Blur</option>
+                            <option value="pixel">Pixelate</option>
+                            <option value="black">Blackbox</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl">
+                        Process Image
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Upload Section -->
+    <section id="video" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-text-dark mb-4">Video Processing</h2>
+                <p class="text-gray-600 text-lg">Upload and anonymize faces, vehicles, and license plates in your videos</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl shadow-xl p-8 border border-gray-100">
+                <form method="post" enctype="multipart/form-data" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-dark mb-3">Select Video</label>
+                        <div class="relative">
+                            <input type="file" name="file" accept="video/*" required 
+                                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary file:text-white file:font-semibold hover:file:bg-primary-hover">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-text-dark mb-3">Anonymization Mode</label>
+                        <select name="mode" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 bg-white">
+                            <option value="blur">Blur</option>
+                            <option value="pixel">Pixelate</option>
+                            <option value="black">Blackbox</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl">
+                        Process Video
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Webcam Section -->
+    <section id="live" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-text-dark mb-4">Live Webcam Feed</h2>
+                <p class="text-gray-600 text-lg">Real-time anonymization of your webcam feed</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl shadow-xl p-8 border border-gray-100">
+                <form action="{{ url_for('live_feed') }}" method="get" target="_blank" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-dark mb-3">Anonymization Mode</label>
+                        <select name="mode" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 bg-white">
+                            <option value="blur">Blur</option>
+                            <option value="pixel">Pixelate</option>
+                            <option value="black">Blackbox</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl">
+                        Start Live Feed
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Privision</h3>
+                    <p class="text-gray-300">Privacy-focused computer vision technology for a safer digital world.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#image" class="block text-gray-300 hover:text-primary transition-colors duration-300">Image Processing</a>
+                        <a href="#video" class="block text-gray-300 hover:text-primary transition-colors duration-300">Video Processing</a>
+                        <a href="#live" class="block text-gray-300 hover:text-primary transition-colors duration-300">Live Feed</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-gray-300 hover:text-primary transition-colors duration-300">About</a>
+                        <a href="#" class="block text-gray-300 hover:text-primary transition-colors duration-300">Contact</a>
+                        <a href="#" class="block text-gray-300 hover:text-primary transition-colors duration-300">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 Privision. All rights reserved. Built for privacy protection.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active state to navigation links on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('text-primary');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('text-primary');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to form elements
+        document.querySelectorAll('input[type="file"], select, button[type="submit"]').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-1px)';
+            });
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
